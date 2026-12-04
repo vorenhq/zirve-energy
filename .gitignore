@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+.env
+*.log
+shots/
+quality-gate-report/
+.DS_Store
+# Lisansı belirsiz prototip dosyaları ve iç çalışma notu: herkese açık depoya girmez
+_prototype/
+PROMPT.md

@@ -1,0 +1,52 @@
+@import "tailwindcss";
+/* yazı tipleri CSS'te: JS beklemeden erken keşfedilsin (LCP) */
+/* yalnızca latin + latin-ext (Türkçe) alt kümeleri */
+@import "@fontsource/archivo/latin-800-italic.css";
+@import "@fontsource/archivo/latin-ext-800-italic.css";
+@import "@fontsource/archivo/latin-900-italic.css";
+@import "@fontsource/archivo/latin-ext-900-italic.css";
+@import "@fontsource/geist/latin-300.css";
+@import "@fontsource/geist/latin-ext-300.css";
+@import "@fontsource/geist/latin-400.css";
+@import "@fontsource/geist/latin-ext-400.css";
+@import "@fontsource/geist/latin-500.css";
+@import "@fontsource/geist/latin-ext-500.css";
+
+/*
+  Tema token'ları (Tailwind v4 @theme). Bileşenlerde yalnızca utility class kullanılır.
+  --glow / --deep seçilen tadın rengidir; GSAP ile :root üzerinde yumuşakça değişir.
+  Arka plan gradyanları da token: bg-(image:--bg-hero) vb.
+*/
+@theme {
+  --font-display: "Archivo", "Arial Black", sans-serif;
+  --font-sans: "Geist", Arial, sans-serif;
+  --breakpoint-md: 47.5rem; /* 760px, prototipteki kırılım */
+  --color-soft: rgb(255 255 255 / 0.62);
+  --animate-bar: bar 0.8s ease-in-out infinite alternate;
+  @keyframes bar {
+    to { height: 10px; }
+  }
+}
+
+@theme inline {
+  --color-glow: var(--glow);
+  --color-deep: var(--deep);
+}
+
+:root {
+  --glow: #8c7bff;
+  --deep: #3a22b8;
+  --flavor-track: linear-gradient(90deg, #8c7bff, #ff3d6e, #ffb23f, #4cf08f, #4fb0ff);
+  --bg-hero:
+    radial-gradient(75% 60% at 50% 92%, color-mix(in srgb, var(--glow) 70%, #fff) 0%, var(--glow) 22%, color-mix(in srgb, var(--glow) 60%, var(--deep)) 42%, var(--deep) 68%, color-mix(in srgb, var(--deep) 55%, #000) 100%),
+    radial-gradient(60% 50% at 50% 8%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 70%);
+  --bg-tint: radial-gradient(85% 75% at 55% 70%, var(--glow) 0%, color-mix(in srgb, var(--glow) 55%, var(--deep)) 35%, var(--deep) 70%, color-mix(in srgb, var(--deep) 50%, #000) 100%);
+  --bg-cloud:
+    radial-gradient(30% 35% at 15% 30%, color-mix(in srgb, var(--glow) 90%, #fff) 0%, transparent 70%),
+    radial-gradient(35% 40% at 85% 25%, var(--glow) 0%, transparent 70%),
+    radial-gradient(40% 40% at 70% 80%, color-mix(in srgb, var(--glow) 80%, #fff) 0%, transparent 70%),
+    radial-gradient(40% 40% at 25% 85%, var(--glow) 0%, transparent 70%),
+    radial-gradient(100% 100% at 50% 50%, var(--deep), color-mix(in srgb, var(--deep) 60%, #000));
+  --bg-after: radial-gradient(60% 40% at 30% 30%, #4a4a4a 0%, #141414 50%, #000 80%);
+  color-scheme: dark;
+}
