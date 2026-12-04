@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZİRVE Energy</title>
+<meta name="description" content="ZİRVE Energy: daha az şeker, doğal aromalar, kahveden kafein. Hayali bir marka için konsept lansman sayfası.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6'/%3E%3Ctext x='16' y='23' font-family='Arial Black' font-style='italic' font-size='20' fill='%23fff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="./can.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <script type="module" crossorigin src="./assets/index-CwWhB2A5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4Ipqm-O9.css">
+</head>
+<body class="m-0 overflow-x-clip bg-black font-sans text-base leading-[1.55] font-light text-white antialiased">
+<a href="#sss" class="fixed top-2 left-2 z-[100] -translate-y-24 rounded-md bg-white px-4 py-3 text-sm text-black focus:translate-y-0">İçeriğe geç</a>
+
+<!-- 1: yükleme -->
+<div id="load" class="fixed inset-0 z-90 grid place-items-center bg-black transition-opacity duration-800 motion-reduce:transition-none">
+ <div id="loadLogo" class="block -rotate-90 text-center leading-[.8] opacity-25">
+  <span class="block font-display text-[52px] leading-[.92] font-black tracking-[-.01em] uppercase italic">ZİRVE</span>
+  <span class="mt-0.5 block font-display text-[38px] leading-[.92] font-black tracking-[-.01em] uppercase italic">ENERGY</span>
+ </div>
+ <div id="pct" role="progressbar" aria-label="Yükleniyor" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" class="absolute inset-x-0 bottom-[50px] text-center text-xs tracking-[.6em]">0 %</div>
+</div>
+
+<!-- sahne katmanları -->
+<div id="bg" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0">
+ <i id="bgHero" class="absolute inset-0 bg-(image:--bg-hero)"></i>
+ <i id="bgTint" class="absolute inset-0 bg-(image:--bg-tint) opacity-0"></i>
+ <i id="bgCloud" class="absolute inset-0 bg-(image:--bg-cloud) opacity-0 blur-[30px]"></i>
+</div>
+<div id="words" aria-hidden="true" class="pointer-events-none fixed inset-0 z-1 overflow-hidden grid place-items-center text-center font-display leading-[.92] font-black tracking-[-.01em] uppercase italic opacity-0">
+ <span class="block text-[clamp(52px,15vw,230px)] text-white/55">SIFIR</span><span class="block text-[clamp(52px,15vw,230px)] text-white/55">BAHANE</span>
+</div>
+<div id="scrim" aria-hidden="true" class="pointer-events-none fixed inset-y-0 left-0 z-1 w-[66%] bg-linear-to-r from-black/55 via-black/40 via-50% to-transparent opacity-0 max-md:hidden"></div>
+<canvas id="gl" aria-hidden="true" class="pointer-events-none fixed inset-0 z-2 size-full"></canvas>
+<img id="poster" data-src="./poster.webp" alt="" aria-hidden="true" class="pointer-events-none fixed inset-0 z-2 hidden size-full object-cover">
+
+<!-- HUD -->
+<div aria-hidden="true" class="pointer-events-none fixed inset-0 z-4 max-md:hidden">
+ <b class="absolute top-[88px] left-8 size-2.5 border-t border-l border-white/55"></b>
+ <b class="absolute top-[88px] right-8 size-2.5 border-t border-r border-white/55"></b>
+ <b class="absolute bottom-6 left-8 size-2.5 border-b border-l border-white/55"></b>
+ <b class="absolute right-8 bottom-6 size-2.5 border-r border-b border-white/55"></b>
+ <b class="absolute top-[30%] right-8 h-px w-2 bg-white/45"></b>
+ <b class="absolute right-8 bottom-[22%] h-px w-2 bg-white/45"></b>
+ <b class="absolute top-[70%] left-8 h-px w-2 bg-white/45"></b>
+</div>
+<div aria-hidden="true" class="fixed inset-x-4 top-2.5 z-6 h-px bg-white/22 md:inset-x-[46px] md:top-4">
+ <b class="absolute -top-px -left-2 size-[3px] rounded-full bg-white/70"></b>
+ <b class="absolute -top-px -right-2 size-[3px] rounded-full bg-white/70"></b>
+ <i id="progI" class="absolute -top-px left-0 h-[3px] w-20 rounded-[3px] bg-linear-to-r from-transparent to-white shadow-[0_0_12px_#fff]"></i>
+</div>
+<div id="vname" aria-hidden="true" class="pointer-events-none fixed top-1/2 left-[30px] z-4 grid -translate-y-1/2 gap-[30px] text-[11px] tracking-[.1em] text-white/40 max-md:hidden"></div>
+
+<header id="hdr" class="fixed inset-x-0 top-0 z-70 grid transition-[background-color,padding] duration-300 motion-reduce:transition-none grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 px-3 pt-[18px] md:px-8 md:pt-7">
+ <button id="snd" type="button" aria-pressed="false" aria-label="Ortam sesi" class="group flex min-h-11 min-w-11 cursor-pointer items-center gap-2 justify-self-start border-0 bg-transparent p-0 text-[13px] tracking-[.04em] text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+  <span id="sndT">OFF</span>
+  <span aria-hidden="true" class="inline-flex h-2.5 items-center gap-0.5">
+   <i class="h-1 w-0.5 rounded-[1px] bg-white group-aria-pressed:animate-bar motion-reduce:animate-none!"></i>
+   <i class="h-1 w-0.5 rounded-[1px] bg-white group-aria-pressed:animate-bar group-aria-pressed:[animation-delay:.25s] motion-reduce:animate-none!"></i>
+   <i class="h-1 w-0.5 rounded-[1px] bg-white group-aria-pressed:animate-bar group-aria-pressed:[animation-delay:.5s] motion-reduce:animate-none!"></i>
+   <i class="h-1 w-0.5 rounded-[1px] bg-white group-aria-pressed:animate-bar group-aria-pressed:[animation-delay:.1s] motion-reduce:animate-none!"></i>
+  </span>
+ </button>
+ <a href="#top" aria-label="ZİRVE Energy, başa dön" data-top class="block rounded-sm text-center leading-[.8] no-underline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+  <span class="block font-display text-xl leading-[.92] font-black tracking-[-.01em] uppercase italic md:text-[26px]">ZİRVE</span>
+  <span class="mt-0.5 block font-display text-[15px] leading-[.92] font-black tracking-[-.01em] uppercase italic md:text-xl">ENERGY</span>
+ </a>
+ <div class="flex items-center gap-1.5 justify-self-end md:gap-[22px]">
+  <span class="text-[13px] tracking-[.04em] max-md:hidden">TR</span>
+  <button id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menüyü aç" class="flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2.5 border-0 bg-transparent text-[13px] tracking-[.04em] text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">
+   <span aria-hidden="true" class="grid grid-cols-[repeat(2,3px)] gap-1"><i class="size-[3px] rounded-full bg-white"></i><i class="size-[3px] rounded-full bg-white"></i><i class="size-[3px] rounded-full bg-white"></i><i class="size-[3px] rounded-full bg-white"></i></span>
+   <span class="max-md:hidden">MENÜ</span>
+  </button>
+  <a href="#iletisim" data-scroll class="inline-flex min-h-11 items-center rounded-md bg-white px-3 text-xs font-medium tracking-[.04em] md:px-[18px] md:text-[13px] text-black no-underline shadow-[0_0_24px_rgba(255,255,255,.35)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">İLETİŞİM</a>
+ </div>
+</header>
+
+<div id="nav" role="dialog" aria-modal="true" aria-label="Menü" inert class="pointer-events-none fixed inset-0 z-80 grid place-items-center bg-black/92 opacity-0 backdrop-blur-[10px] transition-opacity duration-350 motion-reduce:transition-none">
+ <button id="navClose" type="button" class="absolute top-[18px] right-4 min-h-11 cursor-pointer rounded-md border border-white bg-transparent px-4 text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:top-7 md:right-8">KAPAT</button>
+ <nav aria-label="Ana menü">
+  <ul class="m-0 grid list-none gap-2.5 p-0 text-center">
+   <li><a href="#top" data-p="0" class="rounded-sm font-display text-[clamp(36px,6vw,64px)] leading-[.92] font-black tracking-[-.01em] uppercase no-underline italic hover:text-glow focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">Tatlar</a></li>
+   <li><a href="#top" data-p=".2" class="rounded-sm font-display text-[clamp(36px,6vw,64px)] leading-[.92] font-black tracking-[-.01em] uppercase no-underline italic hover:text-glow focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">Formül</a></li>
+   <li><a href="#sss" data-scroll class="rounded-sm font-display text-[clamp(36px,6vw,64px)] leading-[.92] font-black tracking-[-.01em] uppercase no-underline italic hover:text-glow focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">SSS</a></li>
+   <li><a href="#iletisim" data-scroll class="rounded-sm font-display text-[clamp(36px,6vw,64px)] leading-[.92] font-black tracking-[-.01em] uppercase no-underline italic hover:text-glow focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">Bize katıl</a></li>
+  </ul>
+ </nav>
+</div>
+
+<main id="top">
+ <h1 class="sr-only">ZİRVE Energy: beş tat, sıfır bahane</h1>
+ <div id="exp" class="relative z-3 h-[760vh]"></div>
+
+ <!-- 2: karusel -->
+ <div id="fname" aria-hidden="true" class="pointer-events-none fixed top-[calc(50%+min(31vh,250px))] left-1/2 z-5 -translate-1/2 text-center font-display text-[clamp(26px,3vw,38px)] leading-[.92] font-black tracking-[-.01em] uppercase italic [text-shadow:0_2px_20px_rgba(0,0,0,.7)]">Çift<br>Liçi</div>
+ <button id="prev" type="button" aria-label="Önceki tat" class="fixed top-[48%] left-[calc(50%-min(17vw,180px)-22px)] z-5 grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-white transition-opacity duration-150 ease-linear focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white max-md:top-auto max-md:bottom-[68px] max-md:left-2">
+  <svg viewBox="0 0 16 24" fill="#fff" aria-hidden="true" class="h-6 w-4"><circle cx="12" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="4" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="12" cy="21" r="1.5"/></svg>
+ </button>
+ <button id="next" type="button" aria-label="Sonraki tat" class="fixed top-[48%] left-[calc(50%+min(17vw,180px)-22px)] z-5 grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-white transition-opacity duration-150 ease-linear focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white max-md:top-auto max-md:right-2 max-md:bottom-[68px] max-md:left-auto">
+  <svg viewBox="0 0 16 24" fill="#fff" aria-hidden="true" class="h-6 w-4"><circle cx="4" cy="3" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="8" cy="16" r="1.5"/><circle cx="4" cy="21" r="1.5"/></svg>
+ </button>
+ <div id="heroUi" class="fixed inset-x-0 bottom-[34px] z-5 grid justify-items-center gap-4 transition-opacity duration-150 ease-linear">
+  <div class="relative h-11 w-[min(380px,70vw)] max-md:w-[calc(100vw-128px)]">
+   <div class="absolute inset-x-0 top-[21px] h-0.5 rounded-xs bg-(image:--flavor-track)"></div>
+   <div id="knob" class="absolute top-[15px] left-0 size-3.5 -translate-x-1/2 rounded-full bg-glow shadow-[0_0_0_3px_rgba(255,255,255,.25),0_0_14px_var(--glow)] transition-[left] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"></div>
+   <input id="range" type="range" min="0" max="4" step="1" value="0" aria-label="Tat seç" class="peer absolute inset-0 m-0 w-full cursor-pointer opacity-0">
+   <div aria-hidden="true" class="pointer-events-none absolute -inset-1 rounded-md outline-offset-2 peer-focus-visible:outline-2 peer-focus-visible:outline-white"></div>
+  </div>
+  <span class="text-xs tracking-[.08em] text-soft uppercase">Keşfetmek için kaydır</span>
+ </div>
+ <p id="live" class="sr-only" aria-live="polite"></p>
+
+ <!-- 3: tat odak -->
+ <section id="pFlavor" aria-label="Seçili tat" class="pointer-events-none fixed z-5 opacity-0 transition-opacity duration-150 ease-linear max-md:inset-x-5 max-md:bottom-7 max-md:rounded-[14px] max-md:bg-black/55 max-md:p-5 max-md:backdrop-blur-sm md:top-1/2 md:left-[max(80px,8vw)] md:w-[min(440px,40vw)] md:-translate-y-1/2">
+  <h2 id="fTitle" class="mb-[22px] font-display text-[clamp(34px,4vw,52px)] leading-[.92] font-black tracking-[-.01em] uppercase italic">Çift<br>Liçi</h2>
+  <p id="fDesc" class="m-0 max-w-[38ch] text-white/90"></p>
+ </section>
+
+ <!-- 4: özellikler -->
+ <section id="pFeat" aria-label="Formül" class="pointer-events-none fixed z-5 opacity-0 transition-opacity duration-150 ease-linear max-md:inset-x-5 max-md:bottom-7 max-md:rounded-[14px] max-md:bg-black/55 max-md:p-5 max-md:backdrop-blur-sm md:top-1/2 md:left-[max(80px,8vw)] md:w-[min(440px,40vw)] md:-translate-y-1/2">
+  <div id="feats" class="relative min-h-[200px] md:min-h-60"></div>
+ </section>
+ <nav id="rail" aria-label="Formül adımları" class="pointer-events-none fixed top-[110px] right-3 z-5 grid justify-items-center gap-3 opacity-0 transition-opacity duration-150 ease-linear md:top-1/2 md:right-8 md:-translate-y-1/2 md:gap-[26px]"></nav>
+</main>
+
+<div class="relative z-3 bg-(image:--bg-after)">
+ <section id="sss" aria-labelledby="sssH" class="mx-auto max-w-[1240px] px-[max(5vw,20px)] pt-[130px] pb-[100px]">
+  <h2 id="sssH" class="mb-14 font-display text-[clamp(48px,7vw,92px)] max-md:text-[clamp(34px,10.5vw,48px)] leading-[.92] font-black tracking-[-.01em] uppercase italic">Sıkça<br>sorulanlar</h2>
+  <div id="faq" class="mx-auto max-w-[760px]"></div>
+ </section>
+ <section id="iletisim" aria-labelledby="joinH" class="mx-auto grid max-w-[1240px] grid-cols-1 items-end gap-10 px-[max(5vw,20px)] pt-10 pb-[120px] md:grid-cols-2">
+  <div>
+   <h2 id="joinH" class="font-display text-[clamp(44px,6vw,80px)] leading-[.92] font-black tracking-[-.01em] uppercase italic">Bize<br>katıl</h2>
+   <p class="max-w-[40ch] text-soft">Yeni tatları ve lansmanları ilk sen duy.</p>
+  </div>
+  <div>
+   <form id="form" novalidate class="flex border-b border-white focus-within:border-glow">
+    <label for="mail" class="sr-only">E-posta adresin</label>
+    <input id="mail" type="email" name="email" autocomplete="email" placeholder="E-posta adresin" required aria-describedby="formMsg" class="min-h-12 flex-1 border-0 bg-transparent py-3.5 font-sans text-base text-white outline-none placeholder:tracking-[.04em] placeholder:text-white/50 placeholder:uppercase">
+    <button type="submit" class="min-h-12 cursor-pointer border-0 bg-transparent px-2 text-[13px] tracking-[.06em] text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white">KAYIT OL</button>
+   </form>
+   <div id="formMsg" role="status" class="mt-2.5 min-h-[22px] text-sm text-soft"></div>
+  </div>
+ </section>
+ <footer class="flex flex-wrap justify-between gap-x-[30px] gap-y-2.5 border-t border-white/20 px-[max(5vw,20px)] py-7 text-[13px] text-soft">
+  <span>© ZİRVE Energy, konsept çalışma</span>
+  <span>ZİRVE hayali bir markadır; ürün bilgileri ve SSS örnek içeriktir.</span>
+  <span>Kafein içerir (32 mg/100 ml). Çocuklara, hamile ve emziren kadınlara önerilmez.</span>
+ </footer>
+</div>
+
+</body>
+</html>
