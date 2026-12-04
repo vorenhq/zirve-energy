@@ -23,6 +23,8 @@ npm run preview  # derlemeyi yerelde sun
 
 ## Yayın
 
-`main` dalına her push'ta GitHub Actions projeyi derler ve GitHub Pages'e yayınlar (`.github/workflows/deploy.yml`).
+Canlı adres: https://musacakirhannn-cloud.github.io/zirve-energy/
+
+Site GitHub Pages'te `gh-pages` dalından yayınlanır. Güncellemek için projeyi derleyip `dist/` içeriğini (`.nojekyll` dosyasıyla birlikte) `gh-pages` dalına gönderin. `vite.config.ts` içindeki `base: './'` sayesinde site `/zirve-energy/` alt yolunda çalışır.
 
 Ayrıntılı teknik notlar: [`docs/teknik-notlar.md`](docs/teknik-notlar.md) · Varlık lisansları: [`ASSETS-LICENSES.md`](ASSETS-LICENSES.md)
